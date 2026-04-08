@@ -94,5 +94,21 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
   }
   rafId = requestAnimationFrame(loop)
 
+  const hoverEls = Array.from(document.querySelectorAll(hoverTargets))
+  const onEnter = () => el.classList.add('ayo-cursor--hover')
+  const onLeave = () => el.classList.remove('ayo-cursor--hover')
+  hoverEls.forEach(node => {
+    node.addEventListener('mouseenter', onEnter)
+    node.addEventListener('mouseleave', onLeave)
+  })
+
+  let clickTimeout: ReturnType<typeof setTimeout>
+  const onMouseDown = () => {
+    el.classList.add('ayo-cursor--clicking')
+    clearTimeout(clickTimeout)
+    clickTimeout = setTimeout(() => el.classList.remove('ayo-cursor--clicking'), 100)
+  }
+  window.addEventListener('mousedown', onMouseDown)
+
   return { destroy() {} }
 }

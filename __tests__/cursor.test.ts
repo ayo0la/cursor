@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, beforeEach } from 'vitest'
 import { createCursor } from '../src/index'
 
 describe('createCursor — SSR safety', () => {
@@ -61,6 +61,47 @@ describe('createCursor — mouse tracking', () => {
     const el = document.querySelector('.ayo-cursor') as HTMLElement
     expect(el.style.left).toBe('200px')
     expect(el.style.top).toBe('300px')
+    cursor.destroy()
+  })
+})
+
+describe('createCursor — hover state', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '<a href="#">link</a>'
+  })
+  afterEach(() => {
+    document.body.innerHTML = ''
+    document.head.querySelectorAll('style').forEach(s => s.remove())
+  })
+
+  it('adds --hover class on mouseenter of hover target', () => {
+    const cursor = createCursor()
+    const link = document.querySelector('a')!
+    link.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+    expect(document.querySelector('.ayo-cursor')!.classList.contains('ayo-cursor--hover')).toBe(true)
+    cursor.destroy()
+  })
+
+  it('removes --hover class on mouseleave of hover target', () => {
+    const cursor = createCursor()
+    const link = document.querySelector('a')!
+    link.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+    link.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+    expect(document.querySelector('.ayo-cursor')!.classList.contains('ayo-cursor--hover')).toBe(false)
+    cursor.destroy()
+  })
+})
+
+describe('createCursor — click state', () => {
+  afterEach(() => {
+    document.body.innerHTML = ''
+    document.head.querySelectorAll('style').forEach(s => s.remove())
+  })
+
+  it('adds --clicking class on mousedown', () => {
+    const cursor = createCursor()
+    window.dispatchEvent(new MouseEvent('mousedown'))
+    expect(document.querySelector('.ayo-cursor')!.classList.contains('ayo-cursor--clicking')).toBe(true)
     cursor.destroy()
   })
 })
