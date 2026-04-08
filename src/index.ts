@@ -35,7 +35,13 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
 
   const resolvedHoverSize = hoverSize != null ? hoverSize : size * hoverScale
 
-  const style = document.createElement('style')
+  // Reuse existing style tag if already injected (handles multiple createCursor() calls)
+  let style = document.head.querySelector<HTMLStyleElement>('style[data-ayo-cursor]')
+  if (!style) {
+    style = document.createElement('style')
+    style.setAttribute('data-ayo-cursor', '')
+    document.head.appendChild(style)
+  }
   style.textContent = `
     .ayo-cursor {
       position: fixed;
@@ -62,7 +68,6 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
       background-color: ${clickColor};
     }
   `
-  document.head.appendChild(style)
 
   const el = document.createElement('div')
   el.className = 'ayo-cursor'

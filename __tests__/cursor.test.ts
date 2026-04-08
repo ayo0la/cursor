@@ -36,4 +36,13 @@ describe('createCursor — injection', () => {
     expect(styleText).toContain('#ff0000')
     cursor.destroy()
   })
+
+  it('does not inject duplicate style tags on multiple calls', () => {
+    const cursor1 = createCursor({ color: '#ff0000' })
+    const cursor2 = createCursor({ color: '#00ff00' })
+    const styleTags = document.head.querySelectorAll('style[data-ayo-cursor]')
+    expect(styleTags.length).toBe(1)
+    cursor1.destroy()
+    cursor2.destroy()
+  })
 })
