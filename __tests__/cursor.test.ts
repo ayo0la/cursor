@@ -45,6 +45,17 @@ describe('createCursor — injection', () => {
     cursor1.destroy()
     cursor2.destroy()
   })
+
+  it('shared style tag survives when one of two instances is destroyed', () => {
+    const cursor1 = createCursor()
+    const cursor2 = createCursor()
+    cursor1.destroy()
+    // cursor2 is still live — style tag should still exist
+    expect(document.head.querySelector('style[data-ayo-cursor]')).not.toBeNull()
+    cursor2.destroy()
+    // both destroyed — style tag should be gone
+    expect(document.head.querySelector('style[data-ayo-cursor]')).toBeNull()
+  })
 })
 
 describe('createCursor — mouse tracking', () => {
@@ -77,7 +88,7 @@ describe('createCursor — hover state', () => {
   it('adds --hover class on mouseenter of hover target', () => {
     const cursor = createCursor()
     const link = document.querySelector('a')!
-    link.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
+    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
     expect(document.querySelector('.ayo-cursor')!.classList.contains('ayo-cursor--hover')).toBe(true)
     cursor.destroy()
   })
@@ -85,8 +96,8 @@ describe('createCursor — hover state', () => {
   it('removes --hover class on mouseleave of hover target', () => {
     const cursor = createCursor()
     const link = document.querySelector('a')!
-    link.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }))
-    link.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }))
+    link.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }))
+    link.dispatchEvent(new MouseEvent('mouseout', { bubbles: true }))
     expect(document.querySelector('.ayo-cursor')!.classList.contains('ayo-cursor--hover')).toBe(false)
     cursor.destroy()
   })

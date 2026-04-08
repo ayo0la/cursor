@@ -40,8 +40,10 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
   if (!style) {
     style = document.createElement('style')
     style.setAttribute('data-ayo-cursor', '')
+    style.dataset.ayoCursorRefs = '0'
     document.head.appendChild(style)
   }
+  style.dataset.ayoCursorRefs = String(Number(style.dataset.ayoCursorRefs ?? '0') + 1)
   style.textContent = `
     .ayo-cursor {
       position: fixed;
@@ -94,13 +96,18 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
   }
   rafId = requestAnimationFrame(loop)
 
-  const hoverEls = Array.from(document.querySelectorAll(hoverTargets))
-  const onEnter = () => el.classList.add('ayo-cursor--hover')
-  const onLeave = () => el.classList.remove('ayo-cursor--hover')
-  hoverEls.forEach(node => {
-    node.addEventListener('mouseenter', onEnter)
-    node.addEventListener('mouseleave', onLeave)
-  })
+  const onOver = (e: MouseEvent) => {
+    if ((e.target as Element | null)?.closest(hoverTargets)) {
+      el.classList.add('ayo-cursor--hover')
+    }
+  }
+  const onOut = (e: MouseEvent) => {
+    if ((e.target as Element | null)?.closest(hoverTargets)) {
+      el.classList.remove('ayo-cursor--hover')
+    }
+  }
+  document.addEventListener('mouseover', onOver)
+  document.addEventListener('mouseout', onOut)
 
   let clickTimeout: ReturnType<typeof setTimeout>
   const onMouseDown = () => {
@@ -116,12 +123,12 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
       clearTimeout(clickTimeout)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('mousedown', onMouseDown)
-      hoverEls.forEach(node => {
-        node.removeEventListener('mouseenter', onEnter)
-        node.removeEventListener('mouseleave', onLeave)
-      })
+      document.removeEventListener('mouseover', onOver)
+      document.removeEventListener('mouseout', onOut)
       if (el.parentNode) el.remove()
-      if (style.parentNode) style.remove()
+      const refs = Number(style.dataset.ayoCursorRefs ?? '1') - 1
+      style.dataset.ayoCursorRefs = String(refs)
+      if (refs <= 0 && style.parentNode) style.remove()
     },
   }
 }

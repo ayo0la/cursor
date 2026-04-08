@@ -30,8 +30,8 @@ cursor.destroy()
 | Option | Type | Default | Notes |
 |---|---|---|---|
 | `size` | `number` | `8` | Resting dot diameter in px |
-| `hoverScale` | `number` | `5` | Multiplied against `size` on hover. Wins over `hoverSize` if both are set. |
-| `hoverSize` | `number` | — | Absolute hover diameter in px. Used only if `hoverScale` is not set. |
+| `hoverScale` | `number` | `5` | Multiplied against `size` on hover. Used only if `hoverSize` is not set. |
+| `hoverSize` | `number` | — | Absolute hover diameter in px. Wins over `hoverScale` if both are set. |
 | `color` | `string` | `'#ffffff'` | Resting fill color |
 | `hoverColor` | `string` | same as `color` | Fill color on hover |
 | `clickScale` | `number` | `0.8` | Scale factor on mousedown; resets after 100ms |
