@@ -73,5 +73,26 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
   el.className = 'ayo-cursor'
   document.body.appendChild(el)
 
+  let mouseX = -100
+  let mouseY = -100
+  let currentX = -100
+  let currentY = -100
+  let rafId: number
+
+  const onMouseMove = (e: MouseEvent) => {
+    mouseX = e.clientX
+    mouseY = e.clientY
+  }
+  window.addEventListener('mousemove', onMouseMove)
+
+  function loop() {
+    currentX += (mouseX - currentX) * easing
+    currentY += (mouseY - currentY) * easing
+    el.style.left = `${currentX}px`
+    el.style.top = `${currentY}px`
+    rafId = requestAnimationFrame(loop)
+  }
+  rafId = requestAnimationFrame(loop)
+
   return { destroy() {} }
 }

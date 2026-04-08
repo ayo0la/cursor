@@ -46,3 +46,21 @@ describe('createCursor — injection', () => {
     cursor2.destroy()
   })
 })
+
+describe('createCursor — mouse tracking', () => {
+  afterEach(() => {
+    document.body.innerHTML = ''
+    document.head.querySelectorAll('style').forEach(s => s.remove())
+  })
+
+  it('updates cursor position on mousemove', async () => {
+    const cursor = createCursor({ easing: 1 }) // easing=1 → instant snap
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 200, clientY: 300 }))
+    // Wait one rAF tick
+    await new Promise(r => requestAnimationFrame(r))
+    const el = document.querySelector('.ayo-cursor') as HTMLElement
+    expect(el.style.left).toBe('200px')
+    expect(el.style.top).toBe('300px')
+    cursor.destroy()
+  })
+})
