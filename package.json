@@ -1,6 +1,6 @@
 {
   "name": "@ayo0la/cursor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Self-injecting custom cursor with smooth lerp tracking, hover and click states. Zero dependencies.",
   "license": "MIT",
   "type": "module",
@@ -14,7 +14,10 @@
   "main": "./dist/index.cjs.js",
   "module": "./dist/index.esm.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
