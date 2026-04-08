@@ -105,3 +105,28 @@ describe('createCursor — click state', () => {
     cursor.destroy()
   })
 })
+
+describe('createCursor — destroy()', () => {
+  afterEach(() => {
+    document.body.innerHTML = ''
+    document.head.querySelectorAll('style').forEach(s => s.remove())
+  })
+
+  it('removes .ayo-cursor element from DOM', () => {
+    const cursor = createCursor()
+    cursor.destroy()
+    expect(document.querySelector('.ayo-cursor')).toBeNull()
+  })
+
+  it('removes injected <style> from DOM', () => {
+    const before = document.head.querySelectorAll('style').length
+    const cursor = createCursor()
+    cursor.destroy()
+    expect(document.head.querySelectorAll('style').length).toBe(before)
+  })
+
+  it('can be called multiple times without throwing', () => {
+    const cursor = createCursor()
+    expect(() => { cursor.destroy(); cursor.destroy() }).not.toThrow()
+  })
+})

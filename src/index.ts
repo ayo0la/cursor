@@ -110,5 +110,18 @@ export function createCursor(options: CursorOptions = {}): CursorInstance {
   }
   window.addEventListener('mousedown', onMouseDown)
 
-  return { destroy() {} }
+  return {
+    destroy() {
+      cancelAnimationFrame(rafId)
+      clearTimeout(clickTimeout)
+      window.removeEventListener('mousemove', onMouseMove)
+      window.removeEventListener('mousedown', onMouseDown)
+      hoverEls.forEach(node => {
+        node.removeEventListener('mouseenter', onEnter)
+        node.removeEventListener('mouseleave', onLeave)
+      })
+      if (el.parentNode) el.remove()
+      if (style.parentNode) style.remove()
+    },
+  }
 }
