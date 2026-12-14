@@ -1,35 +1,67 @@
 {
   "name": "@ayo0la/cursor",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Self-injecting custom cursor with smooth lerp tracking, hover and click states. Zero dependencies.",
   "license": "MIT",
+  "author": "ayo0la",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayo0la/cursor.git"
+  },
+  "homepage": "https://github.com/ayo0la/cursor#readme",
+  "bugs": {
+    "url": "https://github.com/ayo0la/cursor/issues"
+  },
+  "keywords": [
+    "cursor",
+    "custom-cursor",
+    "mouse",
+    "animation",
+    "lerp",
+    "typescript",
+    "zero-dependency"
+  ],
   "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs.js"
-    }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
-  "main": "./dist/index.cjs.js",
-  "module": "./dist/index.esm.js",
-  "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build"
+    "check:package": "node scripts/check-package.mjs",
+    "lint:package": "publint",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:package && npm run lint:package"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.0",
+    "jsdom": "^24.0.0",
+    "publint": "^0.3.25",
     "tsup": "^8.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^1.6.0",
-    "@vitest/coverage-v8": "^1.6.0",
-    "jsdom": "^24.0.0"
+    "vitest": "^1.6.0"
   }
 }
